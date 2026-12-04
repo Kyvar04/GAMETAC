@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#090d1a"><meta name="description" content="Echoes of the Rift — chaque mouvement laisse une trace. Chaque trace peut changer le combat.">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css"><title>Echoes of the Rift</title>
+</head>
+<body>
+  <main id="app">
+    <section id="menu" class="screen menu-screen">
+      <div class="ambient-orb orb-a"></div><div class="ambient-orb orb-b"></div>
+      <header class="topline"><div class="brand-mark">E<span>·</span>R</div><div class="version">RIFT PROTOCOL <b>0.1.0</b></div></header>
+      <div class="hero-copy"><p class="eyebrow">UNE FAILLE. MILLE POSSIBILITÉS.</p><h1>ECHOES<br><em>OF THE RIFT</em></h1><p class="tagline">Le passé est votre meilleure arme.</p><p class="intro">Dans une arène fracturée, vos mouvements laissent des échos capables de détourner les créatures et de renverser le combat.</p>
+        <div class="menu-actions"><button id="soloBtn" class="primary">JOUER EN SOLO <span>↗</span></button><button id="onlineBtn" class="secondary">REJOINDRE LE RIFT <span>⌁</span></button></div>
+        <div class="online-panel hidden" id="onlinePanel"><label for="nameInput">PSEUDONYME</label><input id="nameInput" maxlength="16" placeholder="Voyageur" value="Voyageur"><label for="roomInput">CODE DU SALON</label><input id="roomInput" maxlength="8" placeholder="RIFT-01" value="RIFT-01"><div class="inline-actions"><button id="hostBtn" class="primary small">CRÉER</button><button id="joinBtn" class="secondary small">REJOINDRE</button></div><p id="networkStatus" class="status">Serveur non connecté.</p></div>
+      </div>
+      <footer class="menu-footer"><span>SOLO · COOP EN LIGNE</span><span>WASD / ZQSD · SOURIS · ESPACE · E</span><button id="howBtn" class="text-button">COMMANDES</button></footer>
+    </section>
+    <section id="game" class="screen game-screen hidden"><canvas id="gameCanvas" aria-label="Arène de jeu"></canvas>
+      <div class="hud-top"><div class="hud-brand">E<span>·</span>R <small>RIFT / <b id="modeLabel">SOLO</b></small></div><div class="wave-box"><small>VAGUE</small><strong id="waveValue">01</strong></div><div class="score-box"><small>FRAGMENTS</small><strong id="scoreValue">0000</strong></div><button id="pauseBtn" class="pause-btn" aria-label="Pause">Ⅱ</button></div>
+      <div class="hud-bottom"><div class="health-wrap"><div class="health-label"><span>INTÉGRITÉ</span><b id="healthValue">100%</b></div><div class="bar"><i id="healthBar"></i></div></div><div class="echo-wrap"><div class="echo-label"><span>ÉCHO TEMPOREL <kbd>E</kbd></span><b id="echoValue">PRÊT</b></div><div class="bar echo-bar"><i id="echoBar"></i></div></div><div class="dash-hint"><kbd>ESPACE</kbd><span>RUÉE</span></div></div>
+      <div class="mobile-controls" id="mobileControls"><div class="joystick" id="joystick"><div class="stick" id="stick"></div></div><button id="mobileDash" class="touch-action">↯</button><button id="mobileEcho" class="touch-action echo-touch">E</button></div>
+      <div id="pauseOverlay" class="overlay hidden"><div class="dialog"><p class="eyebrow">RIFT EN SUSPENSION</p><h2>PAUSE</h2><button id="resumeBtn" class="primary">REPRENDRE</button><button id="restartBtn" class="secondary">RECOMMENCER</button><button id="exitBtn" class="text-button">QUITTER LA PARTIE</button></div></div>
+      <div id="endOverlay" class="overlay hidden"><div class="dialog"><p class="eyebrow">SIGNAL TERMINÉ</p><h2 id="endTitle">RIFT STABILISÉ</h2><p id="endText">Votre trace demeure.</p><div class="result-stat"><span>FRAGMENTS COLLECTÉS</span><b id="finalScore">0</b></div><button id="againBtn" class="primary">REJOUER</button><button id="menuBtn" class="secondary">MENU PRINCIPAL</button></div></div>
+      <div id="toast" class="toast"></div>
+    </section>
+    <section id="helpOverlay" class="overlay hidden"><div class="dialog help-dialog"><button id="closeHelp" class="close-btn">×</button><p class="eyebrow">APPRENDRE À SURVIVRE</p><h2>COMMANDES</h2><p><kbd>W A S D</kbd> ou <kbd>Z Q S D</kbd> — Déplacement</p><p><kbd>SOURIS</kbd> — Viser et tirer</p><p><kbd>ESPACE</kbd> — Ruée / esquive</p><p><kbd>E</kbd> — Déployer un écho temporel</p><p>Votre écho rejoue votre trajectoire récente, attire les créatures et inflige une impulsion lorsqu'il se dissipe.</p><p class="muted">Sur mobile : joystick virtuel et boutons tactiles.</p></div></section>
+  </main>
+  <script type="module" src="src/app.js"></script>
+</body></html>
